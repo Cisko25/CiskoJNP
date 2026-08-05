@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JackNPoy.GameModeSelectionPage"
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#667eea" Offset="0.0"/>
+            <GradientStop Color="#764ba2" Offset="0.5"/>
+            <GradientStop Color="#f093fb" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="20,0" VerticalOptions="Start">
+
+            <Label Text="Game Setup" 
+                   FontSize="32" 
+                   FontAttributes="Bold" 
+                   TextColor="White" 
+                   HorizontalOptions="Center"
+                   Margin="0,40,0,14"/>
+
+            <!-- Opponent Selection -->
+            <Frame BackgroundColor="#26FFFFFF" 
+                   BorderColor="Transparent" 
+                   CornerRadius="16" 
+                   Padding="14" 
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Opponent" 
+                           FontSize="15" 
+                           FontAttributes="Bold" 
+                           TextColor="White"/>
+                    <FlexLayout JustifyContent="Center" Wrap="Wrap" AlignItems="Center">
+                        <Button x:Name="BtnVsPlayer" 
+                                Text="👥 vs Player" 
+                                FontSize="13"
+                                BackgroundColor="#33FFFFFF" 
+                                TextColor="White" 
+                                CornerRadius="10"
+                                Padding="12,8"
+                                Margin="4"
+                                Clicked="OnOpponentSelected"/>
+                        <Button x:Name="BtnVsAI" 
+                                Text="🤖 vs AI" 
+                                FontSize="13"
+                                BackgroundColor="#33FFFFFF" 
+                                TextColor="White" 
+                                CornerRadius="10"
+                                Padding="12,8"
+                                Margin="4"
+                                Clicked="OnOpponentSelected"/>
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- AI Difficulty (shown only when vs AI) -->
+            <Frame x:Name="DifficultyFrame" 
+                   BackgroundColor="#26FFFFFF" 
+                   BorderColor="Transparent" 
+                   CornerRadius="16" 
+                   Padding="14" 
+                   HasShadow="False"
+                   IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="AI Difficulty" 
+                           FontSize="15" 
+                           FontAttributes="Bold" 
+                           TextColor="White"/>
+                    <FlexLayout JustifyContent="Center" Wrap="Wrap" AlignItems="Center">
+                        <Button x:Name="BtnEasy" 
+                                Text="😊 Easy" 
+                                FontSize="13"
+                                BackgroundColor="#33FFFFFF" 
+                                TextColor="White" 
+                                CornerRadius="10"
+                                Padding="12,8"
+                                Margin="4"
+                                Clicked="OnDifficultySelected"/>
+                        <Button x:Name="BtnMedium" 
+                                Text="😤 Medium" 
+                                FontSize="13"
+                                BackgroundColor="#33FFFFFF" 
+                                TextColor="White" 
+                                CornerRadius="10"
+                                Padding="12,8"
+                                Margin="4"
+                                Clicked="OnDifficultySelected"/>
+                        <Button x:Name="BtnHard" 
+                                Text="🔥 Hard" 
+                                FontSize="13"
+                                BackgroundColor="#33FFFFFF" 
+                                TextColor="White" 
+                                CornerRadius="10"
+                                Padding="12,8"
+                                Margin="4"
+                                Clicked="OnDifficultySelected"/>
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Match Type -->
+            <Frame BackgroundColor="#26FFFFFF" 
+                   BorderColor="Transparent" 
+                   CornerRadius="16" 
+                   Padding="14" 
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Match Type" 
+                           FontSize="15" 
+                           FontAttributes="Bold" 
+                           TextColor="White"/>
+                    <FlexLayout JustifyContent="Center" Wrap="Wrap" AlignItems="Center">
+                        <Button x:Name="BtnSingle" 
+                                Text="1 Round" 
+                                FontSize="13"
+                                BackgroundColor="#33FFFFFF" 
+                                TextColor="White" 
+                                CornerRadius="10"
+                                Padding="12,8"
+                                Margin="4"
+                                Clicked="OnMatchTypeSelected"/>
+                        <Button x:Name="BtnBo3" 
+                                Text="Best of 3" 
+                                FontSize="13"
+                                BackgroundColor="#33FFFFFF" 
+                                TextColor="White" 
+                                CornerRadius="10"
+                                Padding="12,8"
+                                Margin="4"
+                                Clicked="OnMatchTypeSelected"/>
+                        <Button x:Name="BtnBo5" 
+                                Text="Best of 5" 
+                                FontSize="13"
+                                BackgroundColor="#33FFFFFF" 
+                                TextColor="White" 
+                                CornerRadius="10"
+                                Padding="12,8"
+                                Margin="4"
+                                Clicked="OnMatchTypeSelected"/>
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Timer Toggle -->
+            <Frame BackgroundColor="#26FFFFFF" 
+                   BorderColor="Transparent" 
+                   CornerRadius="16" 
+                   Padding="14" 
+                   HasShadow="False">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <Label Text="Timer (3 sec per pick)" 
+                               FontSize="15" 
+                               FontAttributes="Bold" 
+                               TextColor="White"/>
+                        <Label Text="Forfeit round if time runs out" 
+                               FontSize="12" 
+                               TextColor="White" 
+                               Opacity="0.7"/>
+                    </VerticalStackLayout>
+                    <Switch x:Name="TimerSwitch" 
+                            Grid.Column="1" 
+                            OnColor="#FF6B6B" 
+                            VerticalOptions="Center"/>
+                </Grid>
+            </Frame>
+
+            <!-- Theme Selection -->
+            <Frame BackgroundColor="#26FFFFFF" 
+                   BorderColor="Transparent" 
+                   CornerRadius="16" 
+                   Padding="14" 
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="🎨 Theme" 
+                           FontSize="15" 
+                           FontAttributes="Bold" 
+                           TextColor="White"/>
+                    <FlexLayout x:Name="ThemeContainer" 
+                                Wrap="Wrap" 
+                                JustifyContent="Center"
+                                AlignItems="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Start Button -->
+            <Button Text="⚔️ Start Match" 
+                    FontSize="20" 
+                    FontAttributes="Bold" 
+                    TextColor="White" 
+                    BackgroundColor="#FF6B6B" 
+                    CornerRadius="18" 
+                    Padding="30,14"
+                    HorizontalOptions="Fill"
+                    Margin="0,10,0,6"
+                    Clicked="OnStartMatchClicked">
+                <Button.Shadow>
+                    <Shadow Brush="#FF6B6B" 
+                            Offset="0,4" 
+                            Radius="10" 
+                            Opacity="0.4"/>
+                </Button.Shadow>
+            </Button>
+
+            <!-- Achievements & History Buttons -->
+            <FlexLayout JustifyContent="Center" Wrap="Wrap" AlignItems="Center" Margin="0,0,0,30">
+                <Button x:Name="AchievementsButton"
+                        Text="🏆 Achievements" 
+                        FontSize="14" 
+                        FontAttributes="Bold" 
+                        TextColor="White" 
+                        BackgroundColor="#33FFFFFF" 
+                        CornerRadius="12" 
+                        Padding="16,10"
+                        Margin="4"
+                        Clicked="OnAchievementsClicked"/>
+                <Button x:Name="HistoryButton"
+                        Text="📋 History" 
+                        FontSize="14" 
+                        FontAttributes="Bold" 
+                        TextColor="White" 
+                        BackgroundColor="#33FFFFFF" 
+                        CornerRadius="12" 
+                        Padding="16,10"
+                        Margin="4"
+                        IsVisible="False"
+                        Clicked="OnHistoryClicked"/>
+            </FlexLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

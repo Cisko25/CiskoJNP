@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JackNPoy.AchievementsPage"
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#667eea" Offset="0.0"/>
+            <GradientStop Color="#764ba2" Offset="0.5"/>
+            <GradientStop Color="#f093fb" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="14,0">
+
+        <!-- Header -->
+        <Label Text="🏆 Achievements" 
+               FontSize="26" 
+               FontAttributes="Bold" 
+               TextColor="White" 
+               HorizontalOptions="Center"
+               Margin="0,30,0,12"
+               Grid.Row="0"/>
+
+        <!-- Achievements List -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout x:Name="AchievementsList" Spacing="8" Padding="4"/>
+        </ScrollView>
+
+        <!-- Back Button -->
+        <Button Text="← Back" 
+                FontSize="15"
+                TextColor="White"
+                BackgroundColor="#33FFFFFF"
+                CornerRadius="12"
+                Padding="24,10"
+                HorizontalOptions="Center"
+                Margin="0,8,0,20"
+                Grid.Row="2"
+                Clicked="OnBackClicked"/>
+    </Grid>
+</ContentPage>

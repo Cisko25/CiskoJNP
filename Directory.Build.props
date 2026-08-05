@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+    <AndroidSdkDirectory>$(USERPROFILE)\.android-sdk</AndroidSdkDirectory>
+    <JavaSdkDirectory>$(USERPROFILE)\.jdk\jdk-21.0.7+6</JavaSdkDirectory>
+  </PropertyGroup>
+</Project>

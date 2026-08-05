@@ -1,0 +1,222 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JackNPoy.MainPage"
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#667eea" Offset="0.0"/>
+            <GradientStop Color="#764ba2" Offset="0.5"/>
+            <GradientStop Color="#f093fb" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid>
+        <!-- Floating Background Emojis -->
+        <Label x:Name="FloatEmoji1" Text="✊" FontSize="30" Opacity="0.15" HorizontalOptions="Start" VerticalOptions="Start" Margin="20,80,0,0"/>
+        <Label x:Name="FloatEmoji2" Text="✋" FontSize="25" Opacity="0.12" HorizontalOptions="End" VerticalOptions="Start" Margin="0,120,30,0"/>
+        <Label x:Name="FloatEmoji3" Text="✌️" FontSize="35" Opacity="0.1" HorizontalOptions="Start" VerticalOptions="Center" Margin="10,0,0,0"/>
+        <Label x:Name="FloatEmoji4" Text="✊" FontSize="28" Opacity="0.12" HorizontalOptions="End" VerticalOptions="Center" Margin="0,0,15,0"/>
+        <Label x:Name="FloatEmoji5" Text="✋" FontSize="32" Opacity="0.1" HorizontalOptions="Center" VerticalOptions="End" Margin="0,0,0,80"/>
+        <Label x:Name="FloatEmoji6" Text="🧨" FontSize="22" Opacity="0.15" HorizontalOptions="Start" VerticalOptions="End" Margin="40,0,0,50"/>
+
+        <!-- Battle Clash Emoji -->
+        <Label x:Name="ClashEmoji" Text="💥" FontSize="80" Opacity="0" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+        <!-- Scrollable Content -->
+        <ScrollView>
+            <VerticalStackLayout Spacing="10" Padding="16,40,16,16">
+
+                <!-- Player Info Header -->
+                <Frame BackgroundColor="#26FFFFFF" 
+                       BorderColor="Transparent"
+                       CornerRadius="18" 
+                       Padding="16,12" 
+                       HasShadow="False">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Frame Grid.Column="0"
+                               CornerRadius="20"
+                               WidthRequest="40"
+                               HeightRequest="40"
+                               Padding="0"
+                               HasShadow="False"
+                               BorderColor="Transparent"
+                               IsClippedToBounds="True"
+                               VerticalOptions="Center">
+                            <Image x:Name="AvatarImage"
+                                   WidthRequest="40"
+                                   HeightRequest="40"
+                                   Aspect="AspectFill"/>
+                        </Frame>
+                        <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                            <Label x:Name="PlayerNameLabel" 
+                                   Text="Player" 
+                                   FontSize="18" 
+                                   FontAttributes="Bold" 
+                                   TextColor="White"
+                                   LineBreakMode="TailTruncation"
+                                   MaxLines="1"/>
+                            <HorizontalStackLayout Spacing="8">
+                                <Label x:Name="WinCountLabel" 
+                                       Text="🏆 Wins: 0" 
+                                       FontSize="12" 
+                                       TextColor="White" 
+                                       Opacity="0.9"/>
+                                <Label x:Name="BestStreakLabel" 
+                                       Text="" 
+                                       FontSize="12" 
+                                       TextColor="White" 
+                                       Opacity="0.7"
+                                       IsVisible="False"/>
+                                <Label x:Name="StreakLabel" 
+                                       Text="" 
+                                       FontSize="12" 
+                                       TextColor="#FFD700"
+                                       IsVisible="False"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                        <Frame Grid.Column="2" 
+                               BackgroundColor="#33FFFFFF" 
+                               BorderColor="Transparent"
+                               CornerRadius="14" 
+                               Padding="12,8" 
+                               HasShadow="False">
+                            <Label x:Name="ScoreLabel" 
+                                   Text="0 - 0" 
+                                   FontSize="18" 
+                                   FontAttributes="Bold" 
+                                   TextColor="White"
+                                   HorizontalOptions="Center"/>
+                        </Frame>
+                    </Grid>
+                </Frame>
+
+                <!-- Round Info -->
+                <Label x:Name="RoundLabel" 
+                       Text="" 
+                       FontSize="14" 
+                       TextColor="White" 
+                       Opacity="0.8"
+                       HorizontalOptions="Center"/>
+
+                <!-- Timer -->
+                <Label x:Name="TimerLabel" 
+                       Text="" 
+                       FontSize="40" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="#FF6B6B"
+                       IsVisible="False"/>
+
+                <!-- Turn Indicator -->
+                <Label x:Name="TurnLabel" 
+                       Text="Player 1's Turn" 
+                       FontSize="24" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="White"
+                       Margin="0,10,0,0"/>
+
+                <!-- Battle Display -->
+                <Grid ColumnDefinitions="*,Auto,*" Margin="0,20">
+                    <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" Spacing="6">
+                        <Label x:Name="Player1EmojiLabel" 
+                               Text="❓" 
+                               FontSize="64" 
+                               HorizontalOptions="Center"/>
+                        <Label x:Name="Player1NameDisplay" 
+                               Text="You" 
+                               FontSize="14" 
+                               TextColor="White" 
+                               Opacity="0.8"
+                               HorizontalOptions="Center"
+                               LineBreakMode="TailTruncation"
+                               MaxLines="1"/>
+                    </VerticalStackLayout>
+
+                    <Label Grid.Column="1" 
+                           Text="VS" 
+                           FontSize="22" 
+                           FontAttributes="Bold" 
+                           TextColor="White" 
+                           Opacity="0.7"
+                           VerticalOptions="Center"/>
+
+                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" Spacing="6">
+                        <Label x:Name="Player2EmojiLabel" 
+                               Text="❓" 
+                               FontSize="64" 
+                               HorizontalOptions="Center"/>
+                        <Label x:Name="Player2NameDisplay" 
+                               Text="Opponent" 
+                               FontSize="14" 
+                               TextColor="White" 
+                               Opacity="0.8"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Loading Animation -->
+                <Label x:Name="LoadingLabel" 
+                       Text="Battling..." 
+                       FontSize="20" 
+                       HorizontalOptions="Center"
+                       TextColor="White"
+                       Opacity="0.7"
+                       IsVisible="False"/>
+
+                <!-- Result -->
+                <Label x:Name="ResultLabel" 
+                       Text="" 
+                       FontSize="26" 
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="White"/>
+
+                <!-- Progress Bar for Reset -->
+                <ProgressBar x:Name="ResetProgressBar" 
+                             WidthRequest="250" 
+                             HorizontalOptions="Center"
+                             Progress="0" 
+                             ProgressColor="White"
+                             IsVisible="False"/>
+
+                <!-- Choice Buttons -->
+                <Frame BackgroundColor="#1AFFFFFF" 
+                       BorderColor="Transparent"
+                       CornerRadius="22" 
+                       Padding="12,16" 
+                       HasShadow="False"
+                       Margin="0,20,0,10">
+                    <FlexLayout JustifyContent="SpaceEvenly" AlignItems="Center" HorizontalOptions="Fill">
+                        <Button x:Name="RockButton" Text="✊" FontSize="34" 
+                                BackgroundColor="#33FFFFFF" 
+                                CornerRadius="18"
+                                WidthRequest="70" HeightRequest="70"
+                                Padding="0"
+                                Clicked="OnChoiceButtonClicked"/>
+                        <Button x:Name="PaperButton" Text="✋" FontSize="34" 
+                                BackgroundColor="#33FFFFFF" 
+                                CornerRadius="18"
+                                WidthRequest="70" HeightRequest="70"
+                                Padding="0"
+                                Clicked="OnChoiceButtonClicked"/>
+                        <Button x:Name="ScissorsButton" Text="✌️" FontSize="34" 
+                                BackgroundColor="#33FFFFFF" 
+                                CornerRadius="18"
+                                WidthRequest="70" HeightRequest="70"
+                                Padding="0"
+                                Clicked="OnChoiceButtonClicked"/>
+                        <Button x:Name="DynamiteButton" Text="🧨" FontSize="34" 
+                                BackgroundColor="#4DFF6B6B" 
+                                CornerRadius="18"
+                                WidthRequest="70" HeightRequest="70"
+                                Padding="0"
+                                Clicked="OnChoiceButtonClicked"/>
+                    </FlexLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

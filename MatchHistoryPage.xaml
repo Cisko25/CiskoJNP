@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JackNPoy.MatchHistoryPage"
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#667eea" Offset="0.0"/>
+            <GradientStop Color="#764ba2" Offset="0.5"/>
+            <GradientStop Color="#f093fb" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="14,0">
+
+        <!-- Header -->
+        <Label Text="📋 Match History" 
+               FontSize="26" 
+               FontAttributes="Bold" 
+               TextColor="White" 
+               HorizontalOptions="Center"
+               Margin="0,30,0,10"
+               Grid.Row="0"/>
+
+        <!-- Loading -->
+        <ActivityIndicator x:Name="LoadingIndicator"
+                           IsRunning="True"
+                           IsVisible="True"
+                           Color="White"
+                           Grid.Row="1"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center"/>
+
+        <!-- Empty State -->
+        <Label x:Name="EmptyLabel"
+               Text="No matches played yet. Go win some games!"
+               FontSize="14"
+               TextColor="White"
+               Opacity="0.7"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               HorizontalTextAlignment="Center"
+               Grid.Row="1"
+               IsVisible="False"/>
+
+        <!-- Match List -->
+        <ScrollView Grid.Row="1" Margin="0,6,0,0">
+            <VerticalStackLayout x:Name="HistoryList" Spacing="8" Padding="4"/>
+        </ScrollView>
+
+        <!-- Back Button -->
+        <Button Text="← Back" 
+                FontSize="15"
+                TextColor="White"
+                BackgroundColor="#33FFFFFF"
+                CornerRadius="12"
+                Padding="24,10"
+                HorizontalOptions="Center"
+                Margin="0,8,0,20"
+                Grid.Row="2"
+                Clicked="OnBackClicked"/>
+    </Grid>
+</ContentPage>

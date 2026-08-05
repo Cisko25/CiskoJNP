@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JackNPoy.HomePage"
+             Title=""
+             Padding="0"
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.Resources>
+        <Style x:Key="TitleLabelStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="48"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+        
+        <Style x:Key="SubtitleLabelStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="Opacity" Value="0.9"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="HorizontalTextAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="16,0,16,25"/>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="BackgroundColor" Value="#FF6B6B"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Padding" Value="30,16"/>
+            <Setter Property="MinimumHeightRequest" Value="56"/>
+            <Setter Property="HorizontalOptions" Value="Fill"/>
+            <Setter Property="Margin" Value="0,0,0,14"/>
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal"/>
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Opacity" Value="0.85"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="#512BD4"/>
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Padding" Value="30,16"/>
+            <Setter Property="MinimumHeightRequest" Value="52"/>
+            <Setter Property="HorizontalOptions" Value="Fill"/>
+            <Setter Property="Margin" Value="0,0,0,0"/>
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal"/>
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Opacity" Value="0.75"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+
+        <Style x:Key="AuthButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="24,14"/>
+            <Setter Property="MinimumHeightRequest" Value="50"/>
+            <Setter Property="HorizontalOptions" Value="Fill"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal"/>
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Opacity" Value="0.85"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+    <!-- Beautiful Gradient Background -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#667eea" Offset="0.0"/>
+            <GradientStop Color="#764ba2" Offset="0.5"/>
+            <GradientStop Color="#f093fb" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid>
+        <ScrollView BackgroundColor="Transparent">
+            <VerticalStackLayout Spacing="0" Padding="20,0" VerticalOptions="CenterAndExpand" BackgroundColor="Transparent">
+                
+                <!-- Game Icon/Emoji Section -->
+                <Grid HeightRequest="110" 
+                      Margin="0,30,0,15"
+                      HorizontalOptions="Fill">
+                    <Label x:Name="EmojiRock" Text="✊" 
+                           FontSize="48" 
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                    <Label x:Name="EmojiPaper" Text="✋" 
+                           FontSize="48" 
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                    <Label x:Name="EmojiScissors" Text="✌️" 
+                           FontSize="48" 
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Grid>
+
+                <!-- Avatar (shown when logged in) -->
+                <Frame x:Name="AvatarFrame"
+                       CornerRadius="25"
+                       WidthRequest="50"
+                       HeightRequest="50"
+                       Padding="0"
+                       HasShadow="False"
+                       BorderColor="Transparent"
+                       IsClippedToBounds="True"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,8"
+                       IsVisible="False">
+                    <Image x:Name="HomeAvatarImage"
+                           WidthRequest="50"
+                           HeightRequest="50"
+                           Aspect="AspectFill"/>
+                </Frame>
+
+                <!-- Welcome Title -->
+                <Label x:Name="WelcomeLabel" 
+                       Text="Welcome to" 
+                       Style="{StaticResource TitleLabelStyle}"
+                       FontSize="32"/>
+
+                <Label Text="Jack N Poy!" 
+                       Style="{StaticResource TitleLabelStyle}"
+                       FontSize="48"
+                       Margin="0,-5,0,12"/>
+
+                <!-- Subtitle -->
+                <Label Text="The classic game of Rock, Paper, Scissors" 
+                       Style="{StaticResource SubtitleLabelStyle}"/>
+
+                <!-- Login Section -->
+                <Frame x:Name="LoginSection"
+                       BackgroundColor="Transparent" 
+                       HasShadow="False" 
+                       BorderColor="Transparent"
+                       Padding="10,15" 
+                       Margin="0,0,0,10"
+                       HorizontalOptions="Fill"
+                       CornerRadius="20">
+                    
+                    <VerticalStackLayout Spacing="0">
+                        <Label Text="Sign in to continue" 
+                               FontSize="15" 
+                               TextColor="White" 
+                               Opacity="0.9"
+                               HorizontalOptions="Center"
+                               Margin="0,0,0,14"/>
+
+                        <!-- Google Login Button -->
+                        <Border x:Name="GoogleLoginButton"
+                                BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="20,14"
+                                MinimumHeightRequest="50"
+                                HorizontalOptions="Fill"
+                                Margin="0,0,0,10">
+                            <Border.Shadow>
+                                <Shadow Brush="Black"
+                                        Offset="0,4"
+                                        Radius="10"
+                                        Opacity="0.15"/>
+                            </Border.Shadow>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnGoogleLoginClicked"/>
+                            </Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Grid WidthRequest="22" HeightRequest="22" VerticalOptions="Center">
+                                    <Label Text="G"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           TextColor="#4285F4"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+                                </Grid>
+                                <Label Text="Continue with Google"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#333333"
+                                       VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                        </Border>
+
+                        <!-- Facebook Login Button -->
+                        <Border x:Name="FacebookLoginButton"
+                                BackgroundColor="#1877F2"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="20,14"
+                                MinimumHeightRequest="50"
+                                HorizontalOptions="Fill"
+                                Margin="0,0,0,10">
+                            <Border.Shadow>
+                                <Shadow Brush="#1877F2"
+                                        Offset="0,4"
+                                        Radius="10"
+                                        Opacity="0.3"/>
+                            </Border.Shadow>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnFacebookLoginClicked"/>
+                            </Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Frame BackgroundColor="White"
+                                       HasShadow="False"
+                                       BorderColor="Transparent"
+                                       Padding="5,3"
+                                       CornerRadius="4"
+                                       WidthRequest="22"
+                                       HeightRequest="22"
+                                       VerticalOptions="Center">
+                                    <Label Text="f"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#1877F2"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+                                </Frame>
+                                <Label Text="Continue with Facebook"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="White"
+                                       VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Divider -->
+                <Grid x:Name="DividerSection" Margin="10,5,10,5" HorizontalOptions="Center">
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <BoxView WidthRequest="80" 
+                                 HeightRequest="1" 
+                                 Color="White" 
+                                 Opacity="0.3"
+                                 VerticalOptions="Center"/>
+                        <Label Text="OR" 
+                               FontSize="13" 
+                               TextColor="White" 
+                               Opacity="0.7"
+                               VerticalOptions="Center"/>
+                        <BoxView WidthRequest="80" 
+                                 HeightRequest="1" 
+                                 Color="White" 
+                                 Opacity="0.3"
+                                 VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <!-- Action Buttons Container -->
+                <Frame BackgroundColor="Transparent" 
+                       HasShadow="False" 
+                       BorderColor="Transparent"
+                       Padding="10,20" 
+                       Margin="0,10,0,20"
+                       HorizontalOptions="Fill"
+                       CornerRadius="20">
+                    
+                    <VerticalStackLayout Spacing="0">
+                        <!-- Primary Action Button -->
+                        <Button Text="🎮 Start Game" 
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Clicked="OnEnterGameClicked">
+                            <Button.Shadow>
+                                <Shadow Brush="#FF6B6B" 
+                                        Offset="0,6" 
+                                        Radius="12" 
+                                        Opacity="0.4"/>
+                            </Button.Shadow>
+                        </Button>
+
+                        <!-- Secondary Action Button -->
+                        <Button Text="❓ How to Play" 
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Clicked="OnFAQClicked">
+                            <Button.Shadow>
+                                <Shadow Brush="Black" 
+                                        Offset="0,3" 
+                                        Radius="8" 
+                                        Opacity="0.15"/>
+                            </Button.Shadow>
+                        </Button>
+
+                        <!-- Logout Button -->
+                        <Button x:Name="LogoutButton"
+                                Text="🚪 Log Out" 
+                                FontSize="14"
+                                TextColor="White"
+                                BackgroundColor="Transparent"
+                                HorizontalOptions="Center"
+                                Margin="0,14,0,0"
+                                Clicked="OnLogoutClicked"
+                                IsVisible="False"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
