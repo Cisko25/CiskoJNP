@@ -1,6 +1,6 @@
 # CiskoJackNPoy
 
-A pinoy rendition of Rock Paper Scissors — a cross-platform mobile game built with .NET MAUI featuring Google and Facebook Sign-In with Firebase Authentication and Realtime Database.
+A pinoy rendition of Rock Paper Scissors — a cross-platform mobile game built with .NET MAUI featuring Google Sign-In with Firebase Authentication and Realtime Database.
 
 ## Tech Stack
 
@@ -26,7 +26,6 @@ A pinoy rendition of Rock Paper Scissors — a cross-platform mobile game built 
 ### Authentication
 - **Firebase Authentication** — Backend identity management via REST API
   - Google Sign-In (OAuth 2.0) — Primary authentication method
-  - Facebook Login (OAuth 2.0) — Alternative authentication method
   - Firebase Identity Toolkit API (`identitytoolkit.googleapis.com`) — Token exchange and user management
   - Firebase Project ID: `cisjnp`
 
@@ -37,12 +36,6 @@ A pinoy rendition of Rock Paper Scissors — a cross-platform mobile game built 
   - Redirect URI: `https://cisjnp.netlify.app/google-callback.html`
   - App deep-link callback: `com.cisko.jacknpoy://authorize`
   - Google Cloud Console ([console.cloud.google.com](https://console.cloud.google.com)) — OAuth client configuration
-
-- **Facebook Login (OAuth 2.0)** — Alternative user authentication
-  - Facebook Graph API (`graph.facebook.com`) — User profile data retrieval
-  - Meta for Developers ([developers.facebook.com](https://developers.facebook.com)) — App registration and configuration
-  - App ID: `2454335718407966`
-  - App Type: Consumer
 
 ### Database
 - **Firebase Realtime Database** — Cloud-hosted NoSQL database for persistent user data
@@ -71,10 +64,9 @@ CiskoJackNPoy/
 ├── App.xaml / App.xaml.cs              — App entry point and lifecycle
 ├── AppShell.xaml / AppShell.xaml.cs    — Navigation shell
 ├── MauiProgram.cs                     — MAUI app builder and DI configuration
-├── HomePage.xaml / .cs                — Login page (Google / Facebook / Guest) + How to Play
+├── HomePage.xaml / .cs                — Login page (Google / Guest) + How to Play
 ├── GameModeSelectionPage.xaml / .cs   — Mode picker (opponent, match type, timer)
 ├── MainPage.xaml / .cs                — Game page with battle animations and all gameplay logic
-├── FacebookLoginPage.xaml / .cs       — WebView-based Facebook OAuth flow
 ├── Models/
 │   ├── GameConfig.cs                  — Game configuration (AI, best-of-N, timer, theme)
 │   ├── Achievement.cs                 — Achievement definitions and PlayerStats model
@@ -83,7 +75,7 @@ CiskoJackNPoy/
 ├── AchievementsPage.xaml / .cs        — Achievements list view (locked/unlocked)
 ├── MatchHistoryPage.xaml / .cs        — Match history list view
 ├── Services/
-│   ├── AuthService.cs                 — Google/Facebook OAuth + Firebase Auth + SecureStorage
+│   ├── AuthService.cs                 — Google OAuth + Firebase Auth + SecureStorage
 │   ├── AchievementService.cs          — Achievement condition checking and theme unlocking
 │   └── FirebaseService.cs             — Firebase REST API for wins, stats, achievements, themes
 ├── Platforms/
@@ -120,19 +112,13 @@ CiskoJackNPoy/
 5. App exchanges the code for tokens, signs in to Firebase Auth, and loads the Google profile (name + photo)
 6. Progress is saved under the Firebase UID
 
-### Facebook Login
-1. User taps **Continue with Facebook**
-2. App opens Facebook OAuth in a WebView
-3. Authorization code is exchanged; user is signed into Firebase Auth
-4. Profile name/photo come from Facebook Graph API; progress is saved under the Firebase UID
-
 ### Guest
 - Tap **Start Game** without signing in
 - You can play immediately, but wins, streaks, and achievements are not synced to Firebase
 
 ## How to Play
 
-1. **Sign In** — Prefer **Continue with Google** (or Facebook) to save wins, streaks, achievements, and themes across devices. Or tap **Start Game** to play as Guest.
+1. **Sign In** — Sign in with Google to save wins, streaks, achievements, and themes across devices. Or tap **Start Game** to play as Guest.
 
 2. **Game Setup** — Before each match, choose:
    - **Opponent**: vs Player (local 2P) or vs AI (Easy / Medium / Hard)
@@ -173,9 +159,8 @@ CiskoJackNPoy/
 
 ### Authentication & Social
 - Google Sign-In via WebAuthenticator + Firebase Authentication
-- Facebook Login via WebView + Firebase Authentication
 - Persistent cloud data tied to Firebase UID (wins, streaks, achievements, themes, match history)
-- Player avatar from Google or Facebook profile photo (home + game screens)
+- Player avatar from Google profile photo (home + game screens)
 - Personalized greeting (`Hey, {name}!`) when signed in
 - Logout support with guest mode fallback
 
@@ -215,7 +200,7 @@ dotnet build -f net9.0-android36.0 -c Debug -t:Install -p:EmbedAssembliesIntoApk
 
 ## Security Notes
 
-- Google Client Secret and Facebook App Secret are embedded in client code (acceptable for development; should be moved to a backend service for production)
+- Google Client Secret is embedded in client code (acceptable for development; should be moved to a backend service for production)
 - OAuth tokens and Firebase ID tokens are stored in device SecureStorage
 - Firebase Authentication is used for identity management
 - Firebase Realtime Database is in test mode (add security rules before production)

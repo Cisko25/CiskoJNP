@@ -73,22 +73,9 @@ namespace JackNPoy
             if (!string.IsNullOrEmpty(_userId))
             {
                 var authService = new AuthService();
-                var provider = await authService.GetAuthProviderAsync();
-
-                if (provider == "google")
-                {
-                    var photoUrl = await authService.GetUserPhotoUrlAsync();
-                    if (!string.IsNullOrEmpty(photoUrl))
-                        AvatarImage.Source = photoUrl;
-                }
-                else
-                {
-                    var token = await authService.GetAccessTokenAsync();
-                    if (!string.IsNullOrEmpty(token))
-                        AvatarImage.Source = $"https://graph.facebook.com/{_userId}/picture?type=large&width=100&height=100&access_token={token}";
-                    else
-                        AvatarImage.Source = $"https://graph.facebook.com/{_userId}/picture?type=large&width=100&height=100";
-                }
+                var photoUrl = await authService.GetUserPhotoUrlAsync();
+                if (!string.IsNullOrEmpty(photoUrl))
+                    AvatarImage.Source = photoUrl;
             }
         }
 

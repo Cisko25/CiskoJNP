@@ -35,22 +35,11 @@ namespace JackNPoy
                 {
                     AvatarFrame.IsVisible = true;
 
-                    if (provider == "google")
-                    {
-                        var photoUrl = await _authService.GetUserPhotoUrlAsync();
-                        if (!string.IsNullOrEmpty(photoUrl))
-                            HomeAvatarImage.Source = photoUrl;
-                        else
-                            AvatarFrame.IsVisible = false;
-                    }
+                    var photoUrl = await _authService.GetUserPhotoUrlAsync();
+                    if (!string.IsNullOrEmpty(photoUrl))
+                        HomeAvatarImage.Source = photoUrl;
                     else
-                    {
-                        var token = await _authService.GetAccessTokenAsync();
-                        if (!string.IsNullOrEmpty(token))
-                            HomeAvatarImage.Source = $"https://graph.facebook.com/{userId}/picture?type=large&width=100&height=100&access_token={token}";
-                        else
-                            HomeAvatarImage.Source = $"https://graph.facebook.com/{userId}/picture?type=large&width=100&height=100";
-                    }
+                        AvatarFrame.IsVisible = false;
                 }
             }
             else
@@ -97,46 +86,6 @@ namespace JackNPoy
                     emoji.TranslateTo(targetX, targetY, duration, Easing.SinInOut),
                     emoji.RotateTo(rotation, duration, Easing.SinInOut)
                 );
-            }
-        }
-
-        private async void OnFacebookLoginClicked(object sender, EventArgs e)
-        {
-            try
-            {
-                FacebookLoginButton.IsEnabled = false;
-
-                var authUrl = _authService.GetFacebookAuthUrl();
-                var redirectUri = _authService.GetRedirectUri();
-
-                var loginPage = new FacebookLoginPage(authUrl, redirectUri);
-                await Navigation.PushModalAsync(loginPage);
-
-                var code = await loginPage.GetAuthCodeAsync();
-
-                if (!string.IsNullOrEmpty(code))
-                {
-                    var success = await _authService.HandleFacebookCodeAsync(code);
-
-                    if (success)
-                    {
-                        var userName = await _authService.GetUserNameAsync();
-                        var userId = await _authService.GetUserIdAsync();
-                        await Navigation.PushAsync(new GameModeSelectionPage(userName, userId));
-                    }
-                    else
-                    {
-                        await DisplayAlert("Error", "Failed to complete login. Please try again.", "OK");
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                await DisplayAlert("Error", $"An error occurred: {ex.Message}", "OK");
-            }
-            finally
-            {
-                FacebookLoginButton.IsEnabled = true;
             }
         }
 
@@ -200,7 +149,7 @@ namespace JackNPoy
             string faqContent =
             "HOW TO PLAY\n\n" +
             "1. SIGN IN\n" +
-            "   - Continue with Google (recommended) or Facebook to sync wins, streaks, achievements, and themes via Firebase across devices\n" +
+            "   - Continue with Google to sync wins, streaks, achievements, and themes via Firebase across devices\n" +
             "   - Your name and profile photo appear on the home and game screens\n" +
             "   - Or tap Start Game as Guest (progress won't be saved)\n\n" +
             "2. GAME SETUP\n" +
