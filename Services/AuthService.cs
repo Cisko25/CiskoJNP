@@ -13,6 +13,7 @@ namespace JackNPoy.Services
     public class AuthService
     {
         private const string GoogleClientId = "201439330513-abt434m8s9qbqgp16nv60oefrdmj3bcl.apps.googleusercontent.com";
+        private const string GoogleClientSecret = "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";
         private const string RedirectUri = "https://cisjnp.netlify.app/google-callback.html";
         private const string AppCallbackScheme = "com.cisko.jacknpoy://authorize";
 
@@ -116,6 +117,7 @@ namespace JackNPoy.Services
                 var postData = new Dictionary<string, string>
                 {
                     { "client_id", GoogleClientId },
+                    { "client_secret", GoogleClientSecret },
                     { "code", code },
                     { "grant_type", "authorization_code" },
                     { "redirect_uri", RedirectUri }
@@ -132,6 +134,15 @@ namespace JackNPoy.Services
 
                 if (!response.IsSuccessStatusCode)
                 {
+                    try
+                    {
+                        using var errDoc = JsonDocument.Parse(responseBody);
+                        if (errDoc.RootElement.TryGetProperty("error_description", out var desc))
+                        {
+                            return (false, desc.GetString() ?? responseBody);
+                        }
+                    }
+                    catch { }
                     return (false, $"Token exchange failed: {responseBody}");
                 }
 
@@ -175,10 +186,18 @@ namespace JackNPoy.Services
                 {
                     await SecureStorage.SetAsync("user_id", id.GetString() ?? string.Empty);
                 }
+                else if (root.TryGetProperty("sub", out var sub))
+                {
+                    await SecureStorage.SetAsync("user_id", sub.GetString() ?? string.Empty);
+                }
 
                 if (root.TryGetProperty("name", out var name))
                 {
                     await SecureStorage.SetAsync("user_name", name.GetString() ?? "Player");
+                }
+                else if (root.TryGetProperty("given_name", out var givenName))
+                {
+                    await SecureStorage.SetAsync("user_name", givenName.GetString() ?? "Player");
                 }
 
                 if (root.TryGetProperty("picture", out var picture))
