@@ -63,11 +63,6 @@ $publishArgs = @(
     "-f", $targetFwk,
     "-c", "Release",
     "-p:AndroidPackageFormat=aab",
-    "-p:AndroidKeyStore=true",
-    "-p:AndroidSigningKeyStore=$resolvedKeystore",
-    "-p:AndroidSigningKeyAlias=$Alias",
-    "-p:AndroidSigningKeyPass=$KeyPassword",
-    "-p:AndroidSigningStorePass=$StorePassword",
     "-o", $outputDir,
     "-v", "minimal"
 )
@@ -77,22 +72,27 @@ if ($LASTEXITCODE -ne 0) {
     throw "dotnet publish failed with exit code $LASTEXITCODE"
 }
 
-$aab = Get-ChildItem -Path (Join-Path $scriptRoot "bin\Release\$targetFwk") -Filter "*.aab" |
-       Sort-Object LastWriteTime -Descending | Select-Object -First 1
-
+$aab = Get-ChildItem -Path $outputDir -Filter "*.aab" | Select-Object -First 1
 if (-not $aab) {
-    $aab = Get-ChildItem -Path $outputDir -Recurse -Filter "*.aab" | Select-Object -First 1
+    $aab = Get-ChildItem -Path (Join-Path $scriptRoot "bin\Release\$targetFwk") -Filter "*.aab" |
+           Sort-Object LastWriteTime -Descending | Select-Object -First 1
 }
 
 if ($aab) {
     $finalAabPath = Join-Path $outputDir "com.cisko.jacknpoy-Signed.aab"
-    New-Item -ItemType Directory -Force -Path $outputDir | Out-Null
     Copy-Item $aab.FullName $finalAabPath -Force
 
     # Ensure bundle is signed with the release certificate
     & "$env:JAVA_HOME\bin\jarsigner.exe" -sigalg SHA384withRSA -digestalg SHA-256 `
         -keystore $resolvedKeystore -storepass $StorePassword -keypass $KeyPassword `
-        $finalAabPath $Alias 2>&1 | Out-Null
+        $finalAabPath $Alias
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "jarsigner failed with exit code $LASTEXITCODE. Please check your keystore password."
+    }
+
+    # Verify signature
+    & "$env:JAVA_HOME\bin\jarsigner.exe" -verify $finalAabPath | Out-Null
 
     $finalFile = Get-Item $finalAabPath
     $sizeMb = [Math]::Round($finalFile.Length / 1MB, 2)

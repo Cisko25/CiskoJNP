@@ -17,9 +17,14 @@ if (-not $StorePassword) {
     }
 }
 
-$jdk = "C:\Program Files\Microsoft\jdk-21.0.13.102-hotspot\bin\jarsigner.exe"
-$sourceAab = "publish\playstore\com.cisko.jacknpoy.aab"
-$targetAab = "publish\playstore\com.cisko.jacknpoy-Signed.aab"
+$scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Definition
+$envScript  = Join-Path $scriptRoot "build-env.ps1"
+if (Test-Path $envScript) { . $envScript }
+
+$jarsigner = if ($env:JAVA_HOME) { Join-Path $env:JAVA_HOME "bin\jarsigner.exe" } else { "C:\Program Files\Microsoft\jdk-21.0.13.102-hotspot\bin\jarsigner.exe" }
+$sourceAab = Join-Path $scriptRoot "publish\playstore\com.cisko.jacknpoy.aab"
+$targetAab = Join-Path $scriptRoot "publish\playstore\com.cisko.jacknpoy-Signed.aab"
+$resolvedKeystore = if ([System.IO.Path]::IsPathRooted($KeystorePath)) { $KeystorePath } else { Join-Path $scriptRoot $KeystorePath }
 
 if (-not (Test-Path $sourceAab)) {
     throw "Source bundle not found at $sourceAab"
@@ -28,7 +33,7 @@ if (-not (Test-Path $sourceAab)) {
 Copy-Item $sourceAab $targetAab -Force
 
 Write-Host "Signing $targetAab with alias '$Alias'..." -ForegroundColor Cyan
-& $jdk -sigalg SHA384withRSA -digestalg SHA-256 -keystore $KeystorePath -storepass $StorePassword -keypass $StorePassword $targetAab $Alias
+& $jarsigner -sigalg SHA384withRSA -digestalg SHA-256 -keystore $resolvedKeystore -storepass $StorePassword -keypass $StorePassword $targetAab $Alias
 
 if ($LASTEXITCODE -eq 0) {
     $f = Get-Item $targetAab
