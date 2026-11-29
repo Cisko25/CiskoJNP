@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
-    <AndroidSdkDirectory>$(USERPROFILE)\.android-sdk</AndroidSdkDirectory>
-    <JavaSdkDirectory>$(USERPROFILE)\.jdk\jdk-21.0.7+6</JavaSdkDirectory>
+    <AndroidSdkDirectory Condition="'$(AndroidSdkDirectory)' == ''">$(LOCALAPPDATA)\Android\Sdk</AndroidSdkDirectory>
+    <JavaSdkDirectory Condition="'$(JavaSdkDirectory)' == ''">C:\Program Files\Microsoft\jdk-21.0.13.102-hotspot</JavaSdkDirectory>
   </PropertyGroup>
 </Project>
