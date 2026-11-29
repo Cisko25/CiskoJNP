@@ -72,29 +72,31 @@ if ($List) {
 }
 
 $devices = Get-AttachedDevices
-if ($devices.Count -eq 0) {
-    Write-Host "No Android devices detected." -ForegroundColor Yellow
-    Write-Host "  * Plug in a phone with USB debugging enabled, or"
-    Write-Host "  * Start an emulator (Android Studio -> Device Manager, or:"
-    Write-Host "      & `"$env:ANDROID_HOME\emulator\emulator.exe`" -list-avds"
-    Write-Host "      & `"$env:ANDROID_HOME\emulator\emulator.exe`" -avd <name>)"
-    throw "Aborting: no adb devices in 'device' state."
-}
-
-if ($Device) {
-    if ($devices -notcontains $Device) {
-        throw "Requested device '$Device' is not attached. Attached: $($devices -join ', ')"
+if (-not $BuildOnly) {
+    if ($devices.Count -eq 0) {
+        Write-Host "No Android devices detected." -ForegroundColor Yellow
+        Write-Host "  * Plug in a phone with USB debugging enabled, or"
+        Write-Host "  * Start an emulator (Android Studio -> Device Manager, or:"
+        Write-Host "      & `"$env:ANDROID_HOME\emulator\emulator.exe`" -list-avds"
+        Write-Host "      & `"$env:ANDROID_HOME\emulator\emulator.exe`" -avd <name>)"
+        throw "Aborting: no adb devices in 'device' state."
     }
-    $target = $Device
-} elseif ($devices.Count -gt 1) {
-    Write-Host "Multiple devices attached: $($devices -join ', ')" -ForegroundColor Yellow
-    Write-Host "Pass -Device <serial> to pick one." -ForegroundColor Yellow
-    throw "Aborting: ambiguous target."
-} else {
-    $target = $devices[0]
-}
 
-Write-Host "Target device: $target" -ForegroundColor Green
+    if ($Device) {
+        if ($devices -notcontains $Device) {
+            throw "Requested device '$Device' is not attached. Attached: $($devices -join ', ')"
+        }
+        $target = $Device
+    } elseif ($devices.Count -gt 1) {
+        Write-Host "Multiple devices attached: $($devices -join ', ')" -ForegroundColor Yellow
+        Write-Host "Pass -Device <serial> to pick one." -ForegroundColor Yellow
+        throw "Aborting: ambiguous target."
+    } else {
+        $target = $devices[0]
+    }
+
+    Write-Host "Target device: $target" -ForegroundColor Green
+}
 
 $commonArgs = @(
     "build", $projectPath,
